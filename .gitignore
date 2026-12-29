@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+data/*.sqlite3
+cache/media/*
+cache/thumbnails/*
+downloads/*
+!cache/media/.gitkeep
+!cache/thumbnails/.gitkeep
+!downloads/.gitkeep
