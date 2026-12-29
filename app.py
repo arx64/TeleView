@@ -20,7 +20,7 @@ def media_query():
     search = request.args.get('q', '').strip()
     category = request.args.get('category', '').strip()
     page = max(1, int(request.args.get('page', 1)))
-    limit = min(100, max(1, int(request.args.get('limit', 40))))
+    limit = 20
     where, params = [], []
     if search: where.append('(name LIKE ? OR relative_path LIKE ?)'); params += [f'%{search}%', f'%{search}%']
     if category in {'photo','video','document'}: where.append('category=?'); params.append(category)
