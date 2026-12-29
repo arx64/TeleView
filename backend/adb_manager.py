@@ -71,4 +71,4 @@ def telegram_access(serial: str | None = None) -> dict[str, Any]:
     if result.returncode:
         return {'exists': False, 'message': result.stderr.strip() or 'Path tidak dapat diakses'}
     listing = shell("find '" + quoted + "' -maxdepth 1 -mindepth 1 -type d -exec basename {} \\; 2>/dev/null", serial)
-    return {'exists': True, 'folders': sorted(x for x in listing.splitlines() if x)}
+    return {'exists': True, 'path': TELEGRAM_ROOT, 'folders': sorted(x for x in listing.splitlines() if x)}
